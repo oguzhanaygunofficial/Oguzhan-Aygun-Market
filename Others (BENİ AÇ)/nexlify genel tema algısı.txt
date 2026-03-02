@@ -1,0 +1,18 @@
+Nexlify Genel Atmosfer Analizi
+
+Renk Paleti ve Kontrast:
+Uygulama tamamen "Dark Mode First" felsefesiyle tasarlanmış. Ana zemin #000000 (saf siyah) yerine, çok koyu bir lacivert-mor tonu üzerine kurulu. Bu, neon vurguların (mor, magenta, elektrik mavisi) patlamasını sağlıyor.
+Vurgu Renkleri: Neon Mor (ana aksiyonlar), Canlı Magenta (bildirim/canlı yayın), ve Turkuaz-Mavi geçişleri (detaylar).
+Işık ve Gölge: Görsellerde "Glow" (Parlama) efekti çok baskın. Özellikle alt menüdeki orta buton ve profil fotoğrafı çerçevelerindeki o "halkasal ışık", uygulamanın enerjik ve canlı olduğunu hissettiriyor.
+
+
+Tasarım Dili:
+
+Glassmorphism (Cam Tasarımı): Kart yapılarında (Keşfet akışındaki postlar gibi) yarı şeffaf, arkadaki rengi hafifçe bulanıklaştıran bir yapı var.
+Yumuşak Köşeler: Sert çizgiler yerine, modern mobil trendlerine uygun "high-radius" (yüksek kavisli) köşeler kullanılmış.
+Hiyerarşi: Profil sayfasında "Tokens" kısmı altın rengiyle ayrışıyor. Bu, uygulama içi ekonominin ne kadar merkezi olduğunu gösteriyor.
+
+
+Atmosfer Özeti:
+
+Nexlify; "Cyberpunk" kadar karanlık değil, ama "SaaS" uygulamaları kadar soğuk da değil. Burası bir "Dijital Gece Kulübü" veya "Gelecek Nesil Sosyalleşme Alanı". Eğlenceli, premium ve teknolojik bir havası var.

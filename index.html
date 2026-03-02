@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexlify | Elite Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05060f;
+            --card-surface: rgba(255, 255, 255, 0.03);
+            --accent-purple: #9d50bb;
+            --accent-magenta: #ff0080;
+            --accent-cyan: #00f2fe;
+        }
+
+        body {
+            margin: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: white;
+        }
+
+        /* Phone Frame */
+        .phone {
+            width: 390px;
+            height: 844px;
+            background: #111;
+            border-radius: 60px;
+            padding: 12px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.8), inset 0 0 2px 1px rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 48px;
+            overflow: hidden;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Top Bar & Nav */
+        .nav {
+            padding: 24px 20px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .balance-pill {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .coin-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        /* Modern Tabs */
+        .tabs-container {
+            margin: 12px 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 4px;
+            display: flex;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #555;
+            z-index: 2;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .tab.active { color: white; }
+
+        .tab-indicator {
+            position: absolute;
+            height: calc(100% - 8px);
+            width: calc(50% - 4px);
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-magenta));
+            border-radius: 12px;
+            top: 4px;
+            left: 4px;
+            transition: 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(255, 0, 128, 0.4);
+        }
+
+        /* Grid Layout */
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 16px 40px;
+            mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Premium Card Design */
+        .item-card {
+            background: var(--card-surface);
+            border-radius: 28px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .item-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.05), transparent);
+            pointer-events: none;
+        }
+
+        .item-card:active { transform: scale(0.96); }
+
+        .aura {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            top: -20px;
+            left: -20px;
+            filter: blur(40px);
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        /* Floating Icon Animation */
+        .icon-container {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .item-perks {
+            font-size: 9px;
+            color: #888;
+            text-align: center;
+            line-height: 1.3;
+            height: 36px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .price-tag {
+            font-size: 16px;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 12px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.2s;
+            box-sizing: border-box;
+        }
+
+        .item-card:hover .buy-btn {
+            background: white;
+            color: black;
+        }
+
+        /* Premium Highlights */
+        .featured {
+            grid-column: span 2;
+            flex-direction: row;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(157, 80, 187, 0.1), rgba(255, 0, 128, 0.1));
+            border: 1px solid rgba(255, 0, 128, 0.2);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .featured .icon-container { width: 90px; height: 90px; margin-bottom: 0; margin-right: 16px; }
+        .featured .item-name { font-size: 20px; text-align: left; }
+        .featured .item-perks { text-align: left; font-size: 11px; height: auto; }
+        .featured .price-tag { text-align: left; }
+        .featured .buy-btn { width: auto; padding: 10px 24px; background: white; color: black; }
+
+        ::-webkit-scrollbar { width: 0; }
+    </style>
+</head>
+<body>
+
+<div class="phone">
+    <div class="screen">
+        
+        <div class="nav">
+            <div class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round text-white"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+            <div class="balance-pill">
+                <span>12.540</span>
+                <img src="coin.png" class="coin-icon" alt="coin">
+            </div>
+        </div>
+
+        <div class="px-6 mt-4">
+            <h1 class="text-3xl font-black italic tracking-tighter italic">NEXLIFY <span class="text-gray-500">MARKET</span></h1>
+        </div>
+
+        <div class="tabs-container">
+            <div id="indicator" class="tab-indicator"></div>
+            <div class="tab active" onclick="switchTab('membership', 0)">Üyelik</div>
+            <div class="tab" onclick="switchTab('tokens', 1)">Jeton</div>
+        </div>
+
+        <div class="scroll-area">
+            <div id="membership-grid" class="grid-layout">
+                </div>
+
+            <div id="tokens-grid" class="grid-layout" style="display:none">
+                </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Üyelik kartları (doğru sıra: Gümüş, Altın, Pırlanta (featured), Elmas, Hazine, Sultan, İmparator, Efsane (featured))
+const memberships = [
+    {id:'gumus', name:'Gümüş', price:'49,99', perks:'● Ses odaları<br>● Canlı yayın izle<br>&nbsp;', aura:'#9d50bb'},
+    {id:'altin', name:'Altın', price:'149,99', perks:'● Ses odaları<br>● Canlı yayına katıl<br>&nbsp;', aura:'#9d50bb'},
+    {id:'pirlanta', name:'Pırlanta', price:'299,99', perks:'● Ses odaları<br>● Canlı yayın aç<br>● Tüm özellikler', aura:'#ff0080', featured: true},
+    {id:'elmas', name:'Elmas', price:'599,99', perks:'● Ses odaları<br>● Canlı yayın aç<br>● Tüm özellikler', aura:'#ff0080'},
+    {id:'hazine', name:'Hazine', price:'1249,99', perks:'● Ses odaları<br>● Canlı yayın aç<br>● Tüm özellikler', aura:'#00f2fe'},
+    {id:'sultan', name:'Sultan', price:'2499,99', perks:'● Ses odaları<br>● Canlı yayın aç<br>● Tüm özellikler', aura:'#00f2fe'},
+    {id:'imparator', name:'İmparator', price:'4999,99', perks:'● Ses odaları<br>● Canlı yayın aç<br>● Tüm özellikler', aura:'#00f2fe'},
+    {id:'efsane', name:'Efsane', price:'14999,99', perks:'● Ses odaları<br>● Canlı yayın aç<br>● Tüm özellikler', aura:'#ffffff', featured: true}
+];
+
+// Jeton kartları (doğru sıra: Başlangıç, Plus, Pro (featured), Max, Ultra, Mega, Grand, Elite (featured))
+const tokens = [
+    {id:'1', name:'Başlangıç', price:'19,99', perks:'100 Jeton<br>&nbsp;<br>&nbsp;', aura:'#9d50bb'},
+    {id:'2', name:'Plus', price:'49,99', perks:'300 Jeton<br>&nbsp;<br>&nbsp;', aura:'#9d50bb'},
+    {id:'3', name:'Pro', price:'99,99', perks:'750 Jeton<br>&nbsp;<br>&nbsp;', aura:'#ff0080', featured: true},
+    {id:'4', name:'Max', price:'199,99', perks:'1750 Jeton<br>&nbsp;<br>&nbsp;', aura:'#ff0080'},
+    {id:'5', name:'Ultra', price:'399,99', perks:'4000 Jeton<br>&nbsp;<br>&nbsp;', aura:'#00f2fe'},
+    {id:'6', name:'Mega', price:'799,99', perks:'9000 Jeton<br>&nbsp;<br>&nbsp;', aura:'#00f2fe'},
+    {id:'7', name:'Grand', price:'1499,99', perks:'18000 Jeton<br>&nbsp;<br>&nbsp;', aura:'#00f2fe'},
+    {id:'8', name:'Elite', price:'2999,99', perks:'40000 Jeton<br>&nbsp;<br>&nbsp;', aura:'#ffffff', featured: true}
+];
+
+function renderGrid(data, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = data.map(item => `
+        <div class="item-card ${item.featured ? 'featured' : ''}">
+            <div class="aura" style="background: ${item.aura}"></div>
+            <div class="icon-container">
+                <img src="${item.id}.png" style="width:100%; height:100%; object-fit:contain;">
+            </div>
+            <div class="flex flex-col ${item.featured ? 'flex-1' : ''}" style="width:100%;">
+                <div class="item-name">${item.name}</div>
+                <div class="item-perks">${item.perks}</div>
+                <div class="price-tag">₺${item.price}</div>
+                <div class="buy-btn">Satın Al</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function switchTab(type, index) {
+    const indicator = document.getElementById('indicator');
+    const mGrid = document.getElementById('membership-grid');
+    const tGrid = document.getElementById('tokens-grid');
+    const tabs = document.querySelectorAll('.tab');
+
+    indicator.style.left = index === 0 ? '4px' : 'calc(50% - -4px)';
+    
+    tabs.forEach((t, i) => {
+        if(i === index) t.classList.add('active');
+        else t.classList.remove('active');
+    });
+
+    if(type === 'membership') {
+        mGrid.style.display = 'grid';
+        tGrid.style.display = 'none';
+    } else {
+        mGrid.style.display = 'none';
+        tGrid.style.display = 'grid';
+    }
+}
+
+// Initial Render
+renderGrid(memberships, 'membership-grid');
+renderGrid(tokens, 'tokens-grid');
+</script>
+
+</body>
+</html>
